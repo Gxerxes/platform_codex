@@ -2,31 +2,35 @@
 
 ## 当前阶段
 
-**Step 4 — OAuth2 & OIDC Integration**
+**Step 5 — Session Management**
 
-状态：已完成 OAuth2/OIDC 客户端配置骨架、用户与权限映射、登录成功失败处理及 Mock 测试，等待提交与下一阶段确认。
+状态：已完成本地安全会话、Session Fixation protection、超时、Cookie 与注销配置，等待提交与下一阶段确认。
 
-## Step 4 已完成
+## Step 5 已完成
 
-- 添加 `spring-boot-starter-oauth2-client`。
-- 添加独立的 `oauth2` Profile 与企业 Keycloak 配置占位。
-- 使用显式授权、令牌、用户信息和 JWK 端点，不依赖未确认 Issuer discovery。
-- 保证真实凭据只通过环境变量或外部配置提供，不提交仓库。
-- 添加 OIDC 登录成功与失败处理器。
-- 添加 OIDC 用户信息映射和 Keycloak Realm Role 映射。
-- 添加脱敏的 `/api/auth/session` 身份状态接口骨架。
-- 添加 Mock OIDC 用户、Realm Role 与 OAuth2 Profile 上下文测试。
+- 配置 Servlet Session 超时，支持环境变量覆盖。
+- 配置 HttpOnly、Secure 可配置、SameSite=Lax 和自定义 Cookie 名称。
+- 启用 Session Fixation 的 migrate-session 策略。
+- 限制一个用户最多保持一个并发会话，不阻止新登录。
+- 配置本地 Logout：失效 Session、清除认证和会话 Cookie。
+- 会话状态接口要求认证且不暴露 Session ID 或 Cookie。
+- 为认证、未认证、Logout 和会话脱敏增加测试。
 
-## Step 4 验证结果
+## Step 5 验证结果
 
 - `./gradlew clean test`：成功。
-- 默认 Profile 不加载真实身份源配置，可继续本地启动和测试。
-- `oauth2` Profile 可加载显式 OAuth2/OIDC 注册占位配置。
-- 未测试真实 Keycloak 登录：当前环境未提供 Realm、Client Secret 或可达身份源。
-- Access Token 与 Refresh Token 未暴露给前端。
+- `/api/auth/session` 未认证访问返回 `401`。
+- 认证用户可读取脱敏会话状态。
+- Logout 测试中 Mock Session 被失效。
+- 本地会话未暴露令牌或会话标识。
 
-本 Step 未实现服务端 Redis Session、令牌刷新、并发刷新、OIDC Logout 或下游 Token Relay。
+## 未实施
+
+- Redis / Spring Session 分布式存储。
+- Access/Refresh Token 生命周期。
+- OIDC 远程 Logout。
+- 企业多实例部署验证。
 
 ## 下一步
 
-经确认后进入 **Step 5 — Session Management**。
+经确认后进入 **Step 6 — Token Lifecycle Management**。

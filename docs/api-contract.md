@@ -87,3 +87,16 @@ GET /api/downstream/{registered-service}/{path}
 - `403 Forbidden`：已认证但角色或权限不足。
 - `502 Bad Gateway`：受控下游不可用且无可接受降级。
 - `504 Gateway Timeout`：受控下游超时。
+
+## 会话接口（Step 5 已实现）
+
+- `GET /api/auth/session`：要求认证，返回脱敏身份与认证状态，不返回 Session ID、Cookie 或令牌。
+- `POST /api/auth/logout`：启用 CSRF 后失效本地 Session、清除认证和会话 Cookie。
+
+Logout 响应：
+
+```json
+{
+  "logout": true
+}
+```

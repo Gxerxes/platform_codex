@@ -7,9 +7,9 @@ Palette 是面向 HKEX PTS 部门内部业务开发团队的企业级应用开�
 
 ## 当前阶段
 
-当前处于 **Step 4 — OAuth2 & OIDC Integration**，已完成 Keycloak/OIDC 配置占位、用户映射与登录处理骨架。
+当前处于 **Step 5 — Session Management**，已完成本地安全会话、Session Fixation protection、超时、Cookie 与原生注销基础。
 
-> Step 4 已完成配置骨架和 Mock 映射测试。真实 Keycloak 登录需要外部 Realm、Issuer、Client ID 和 Secret；Session、令牌刷新与退出在后续 Step 实现。
+> Step 5 实施本地 Servlet Session 与脱敏状态接口；Redis 分布式 Session、令牌刷新和 OIDC 远程 Logout 待企业基础设施确认后实施。
 
 ## 文档导航
 
