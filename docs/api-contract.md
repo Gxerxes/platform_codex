@@ -26,6 +26,13 @@
 
 生产暴露范围需在安全配置中确认。
 
+## 可观测性端点
+
+- `/actuator/metrics`
+- `/actuator/prometheus`
+
+指标端点应由生产安全策略限制。
+
 ## 标准错误响应（Step 2 已实现）
 
 服务端使用 `application/problem+json`，并携带关联 ID：

@@ -25,6 +25,12 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
 
     private static final Pattern SAFE_ID = Pattern.compile("^[A-Za-z0-9._~-]{1,64}$");
 
+    private final java.util.Optional<ObservabilityMetrics> metrics;
+
+    public CorrelationIdFilter(java.util.Optional<ObservabilityMetrics> metrics) {
+        this.metrics = metrics;
+    }
+
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
                                     @NonNull FilterChain filterChain) throws ServletException, IOException {
@@ -38,10 +44,10 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
         } finally {
             long durationMs = (System.nanoTime() - startedAt) / 1_000_000;
-            logger.info("request method=" + request.getMethod()
-                    + " path=" + request.getRequestURI()
-                    + " status=" + response.getStatus()
-                    + " durationMs=" + durationMs);
+            String outcome = response.getStatus() >= 500 ? "server_error"
+                    : response.getStatus() >= 400 ? "client_error" : "success";
+            metrics.ifPresent(value -> value.recordRequest(request.getMethod(), outcome,
+                    java.time.Duration.ofMillis(durationMs)));
             MDC.remove(MDC_KEY);
         }
     }

@@ -105,3 +105,10 @@
 - 禁止接受任意开放重定向或客户端指定主机。
 - 登出成功响应只包含脱敏状态，不包含令牌或 Session ID。
 - 分布式 Session 和下游会话撤销在企业平台能力确认后实施。
+
+## 13. Step 11 可观测性脱敏
+
+- 日志禁止记录 Authorization、Cookie、API Key、Access/Refresh/ID Token、密码和密钥。
+- Bearer Token 文本按脱敏规则替换。
+- 审计日志只记录事件、主体、成功状态和关联 ID，不记录敏感 Token。
+- 请求指标只使用方法、状态结果和耗时，不携带用户输入或 URI 查询参数。
