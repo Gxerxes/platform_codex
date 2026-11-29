@@ -2,11 +2,9 @@
 
 ## 当前阶段
 
-**Step 6 — Token Lifecycle Management**
+**Step 7 — Logout & Authentication Lifecycle**
 
-状态：令牌状态、过期判定、刷新提前量和并发锁骨架已实现，等待验证与提交。
-
-本 Step 不暴露 Access、Refresh 或 ID Token 值。
+状态：受控本地/可选 OIDC Logout、白名单重定向与脱敏认证状态已实现，等待提交与下一阶段确认。
 
 ## Step 5 已完成
 

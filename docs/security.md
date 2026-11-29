@@ -96,3 +96,12 @@
 - 并发刷新使用主体级锁，锁不跨多实例；生产并发刷新需 Spring 缓存或分布式协调。
 - Refresh 失败必须返回重新认证要求，禁止返回令牌或原始 OAuth2 异常。
 - 真实令牌刷新依赖企业 Keycloak 配置和可达授权端点。
+
+## 12. Step 7 登出生命周期
+
+- 本地 Logout 失效 HttpSession、清除 Authentication 和会话 Cookie。
+- OIDC Logout 远程端点默认关闭，只有配置明确启用才允许。
+- `post_logout_redirect_uri` 必须出现在受控白名单。
+- 禁止接受任意开放重定向或客户端指定主机。
+- 登出成功响应只包含脱敏状态，不包含令牌或 Session ID。
+- 分布式 Session 和下游会话撤销在企业平台能力确认后实施。

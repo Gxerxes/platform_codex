@@ -25,9 +25,12 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class PaletteSecurityConfig {
 
     private final SecurityProperties securityProperties;
+    private final LogoutProperties logoutProperties;
 
-    public PaletteSecurityConfig(SecurityProperties securityProperties) {
+    public PaletteSecurityConfig(SecurityProperties securityProperties,
+                                 LogoutProperties logoutProperties) {
         this.securityProperties = securityProperties;
+        this.logoutProperties = logoutProperties;
     }
 
     @Bean
@@ -45,11 +48,7 @@ public class PaletteSecurityConfig {
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
                         .deleteCookies("PALETTE_SESSION", "JSESSIONID")
-                        .logoutSuccessHandler((request, response, authentication) -> {
-                            response.setStatus(jakarta.servlet.http.HttpServletResponse.SC_OK);
-                            response.setContentType("application/json");
-                            response.getWriter().write("{\"logout\":true}");
-                        }))
+                        .logoutSuccessHandler(new PaletteLogoutSuccessHandler(logoutProperties)))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/hello", "/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers("/actuator/info").permitAll()

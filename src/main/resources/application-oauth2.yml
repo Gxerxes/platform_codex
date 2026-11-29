@@ -16,3 +16,9 @@ spring:
             token-uri: ${KEYCLOAK_TOKEN_URI:http://localhost:8180/realms/palette-placeholder/protocol/openid-connect/token}
             user-info-uri: ${KEYCLOAK_USER_INFO_URI:http://localhost:8180/realms/palette-placeholder/protocol/openid-connect/userinfo}
             jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/palette-placeholder/protocol/openid-connect/certs}
+palette:
+  logout:
+    oidc-enabled: ${PALETTE_OIDC_LOGOUT_ENABLED:false}
+    end-session-uri: ${KEYCLOAK_END_SESSION_URI:http://localhost:8180/realms/palette-placeholder/protocol/openid-connect/logout}
+    allowed-post-logout-redirect-uris:
+      - "http://localhost:3000"

@@ -119,3 +119,20 @@ Logout 响应：
   "registrationId": "keycloak"
 }
 ```
+
+## 登出契约（Step 7 已实现）
+
+### POST /api/auth/logout
+
+请求需要启用 CSRF。成功响应：
+
+```json
+{
+  "logout": true,
+  "oidcLogout": false
+}
+```
+
+可选参数 `post_logout_redirect_uri` 仅在该地址存在于 `palette.logout.allowed-post-logout-redirect-uris` 中时允许重定向。
+
+未配置 OIDC Logout 时始终执行本地 Session 清理，不暴露 OIDC 或令牌信息。
