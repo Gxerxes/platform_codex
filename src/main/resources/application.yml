@@ -38,3 +38,6 @@ palette:
     cors:
       allowed-origins:
         - "http://localhost:3000"
+
+token:
+  refresh-skew-seconds: ${PALETTE_TOKEN_REFRESH_SKEW_SECONDS:30}

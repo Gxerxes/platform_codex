@@ -100,3 +100,22 @@ Logout 响应：
   "logout": true
 }
 ```
+
+## 令牌状态接口（Step 6 已实现骨架）
+
+### GET /api/auth/tokens/status
+
+参数：`registrationId`，默认 `keycloak`。
+
+响应不包含令牌值：
+
+```json
+{
+  "hasAccessToken": true,
+  "hasRefreshToken": true,
+  "accessTokenExpired": false,
+  "refreshRequired": false,
+  "accessTokenExpiresAt": "2026-11-29T12:00:00Z",
+  "registrationId": "keycloak"
+}
+```

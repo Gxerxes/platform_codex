@@ -2,9 +2,11 @@
 
 ## 当前阶段
 
-**Step 5 — Session Management**
+**Step 6 — Token Lifecycle Management**
 
-状态：已完成本地安全会话、Session Fixation protection、超时、Cookie 与注销配置，等待提交与下一阶段确认。
+状态：令牌状态、过期判定、刷新提前量和并发锁骨架已实现，等待验证与提交。
+
+本 Step 不暴露 Access、Refresh 或 ID Token 值。
 
 ## Step 5 已完成
 
@@ -33,4 +35,4 @@
 
 ## 下一步
 
-经确认后进入 **Step 6 — Token Lifecycle Management**。
+经确认后进入 **Step 7 — Logout & Authentication Lifecycle**。
