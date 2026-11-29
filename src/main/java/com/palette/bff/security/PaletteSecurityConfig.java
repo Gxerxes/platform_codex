@@ -52,7 +52,7 @@ public class PaletteSecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/hello", "/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers("/actuator/info").permitAll()
-                        .requestMatchers("/api/auth/session", "/api/auth/tokens/**").authenticated()
+                        .requestMatchers("/api/auth/session", "/api/auth/tokens/**", "/api/downstream/**").authenticated()
                         .requestMatchers("/api/protected/**").authenticated()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/**").permitAll()

@@ -1,5 +1,8 @@
 package com.palette.bff.error;
 
+import com.palette.bff.downstream.DownstreamTimeoutException;
+import com.palette.bff.downstream.DownstreamUnavailableException;
+import com.palette.bff.downstream.UnknownDownstreamException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,6 +46,30 @@ public class ApiExceptionHandler {
         log.error("Unexpected request failure", ex);
         return problem(HttpStatus.INTERNAL_SERVER_ERROR, "Internal Server Error",
                 "An unexpected error occurred.", request);
+    }
+
+    @ExceptionHandler(UnknownDownstreamException.class)
+    ProblemDetail handleUnknownDownstream(UnknownDownstreamException ex, HttpServletRequest request) {
+        return problem(HttpStatus.NOT_FOUND, "Downstream Not Found",
+                "The requested downstream service is not registered.", request);
+    }
+
+    @ExceptionHandler(DownstreamTimeoutException.class)
+    ProblemDetail handleDownstreamTimeout(DownstreamTimeoutException ex, HttpServletRequest request) {
+        return problem(HttpStatus.GATEWAY_TIMEOUT, "Gateway Timeout",
+                "The downstream service did not respond in time.", request);
+    }
+
+    @ExceptionHandler(DownstreamUnavailableException.class)
+    ProblemDetail handleDownstreamUnavailable(DownstreamUnavailableException ex, HttpServletRequest request) {
+        return problem(HttpStatus.BAD_GATEWAY, "Bad Gateway",
+                "The downstream service is unavailable.", request);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    ProblemDetail handleIllegalArgument(IllegalArgumentException ex, HttpServletRequest request) {
+        return problem(HttpStatus.BAD_REQUEST, "Bad Request",
+                "The downstream request is invalid.", request);
     }
 
     private ProblemDetail problem(HttpStatus status, String title, String detail, HttpServletRequest request) {

@@ -2,9 +2,11 @@
 
 ## 当前阶段
 
-**Step 7 — Logout & Authentication Lifecycle**
+**Step 8 — Downstream API Integration**
 
-状态：受控本地/可选 OIDC Logout、白名单重定向与脱敏认证状态已实现，等待提交与下一阶段确认。
+状态：受控下游注册、路径校验、代理骨架和 Mock 测试已实现，等待提交与下一阶段确认。
+
+本 Step 未接入真实企业地址、OAuth2 Token Relay 或生产重试。
 
 ## Step 5 已完成
 

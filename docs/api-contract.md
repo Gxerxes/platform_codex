@@ -81,6 +81,18 @@ GET /api/downstream/{registered-service}/{path}
 
 实现前必须确认：路径、方法、Header、限流、超时、重试和错误映射。
 
+## 下游代理接口（Step 8 已实现骨架）
+
+### GET /api/downstream/{registered-service}/{path}
+
+- 服务名必须存在于 `palette.downstream.services` 注册表。
+- 路径禁止 `..`、绝外部目标参数或查询代理覆盖。
+- 下游目标地址只来自配置。
+- 请求只转发相关受控 Header 和关联 ID。
+- 未注册服务返回 `404`。
+- 下游超时返回 `504`。
+- 下游不可用返回 `502`。
+
 ## 状态码约定
 
 - `401 Unauthorized`：未登录、Session 失效或令牌失效。
