@@ -55,6 +55,7 @@ public class PaletteSecurityConfig {
                         .requestMatchers("/api/auth/session", "/api/auth/tokens/**", "/api/downstream/**").authenticated()
                         .requestMatchers("/api/protected/**").authenticated()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/permissions/**").authenticated()
                         .requestMatchers("/api/**").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(exceptions -> exceptions

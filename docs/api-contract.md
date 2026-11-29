@@ -148,3 +148,15 @@ Logout 响应：
 可选参数 `post_logout_redirect_uri` 仅在该地址存在于 `palette.logout.allowed-post-logout-redirect-uris` 中时允许重定向。
 
 未配置 OIDC Logout 时始终执行本地 Session 清理，不暴露 OIDC 或令牌信息。
+
+## 权限契约（Step 9 已实现）
+
+### GET /api/permissions/admin
+
+需要认证且具备配置权限 `palette.admin.view`。
+
+- 未认证：`401 Unauthorized`
+- 已认证但无权限：`403 Forbidden`
+- 配置了 `ROLE_ADMIN` 或等价权限：`200 OK`
+
+权限映射来自 `palette.authorization.role-permissions`，后端始终执行校验；前端权限仅用于界面展示。

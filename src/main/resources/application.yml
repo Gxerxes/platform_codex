@@ -43,3 +43,10 @@ palette:
 
 token:
   refresh-skew-seconds: ${PALETTE_TOKEN_REFRESH_SKEW_SECONDS:30}
+
+authorization:
+  role-permissions:
+    ADMIN:
+      - "palette.admin.view"
+    USER:
+      - "palette.session.view"

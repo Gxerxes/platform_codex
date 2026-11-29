@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -70,6 +71,12 @@ public class ApiExceptionHandler {
     ProblemDetail handleIllegalArgument(IllegalArgumentException ex, HttpServletRequest request) {
         return problem(HttpStatus.BAD_REQUEST, "Bad Request",
                 "The downstream request is invalid.", request);
+    }
+
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    ProblemDetail handleAuthorizationDenied(AuthorizationDeniedException ex, HttpServletRequest request) {
+        return problem(HttpStatus.FORBIDDEN, "Forbidden",
+                "The authenticated principal lacks required permissions.", request);
     }
 
     private ProblemDetail problem(HttpStatus status, String title, String detail, HttpServletRequest request) {
