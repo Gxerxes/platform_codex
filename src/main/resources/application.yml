@@ -39,7 +39,38 @@ palette:
       allowed-origins:
         - "http://localhost:3000"
   downstream:
-    services: {}
+    services:
+      config:
+        name: ${PALETTE_DOWNSTREAM_SERVICE_NAME:palette-service}
+        url: ${PALETTE_DOWNSTREAM_SERVICE_URL:http://localhost:8081}
+        timeout:
+          connect: ${PALETTE_DOWNSTREAM_SERVICE_TIMEOUT_CONNECT:1000}
+          read: ${PALETTE_DOWNSTREAM_SERVICE_TIMEOUT_READ:3000}
+          write: ${PALETTE_DOWNSTREAM_SERVICE_TIMEOUT_WRITE:3000}
+        retry:
+          max-attempts: ${PALETTE_DOWNSTREAM_SERVICE_RETRY_MAX_ATTEMPTS:3}
+          backoff:
+            enabled: ${PALETTE_DOWNSTREAM_SERVICE_RETRY_BACKOFF_ENABLED:true}
+            delay: ${PALETTE_DOWNSTREAM_SERVICE_RETRY_BACKOFF_DELAY:100}
+            max-delay: ${PALETTE_DOWNSTREAM_SERVICE_RETRY_BACKOFF_MAX_DELAY:1000}
+            multiplier: ${PALETTE_DOWNSTREAM_SERVICE_RETRY_BACKOFF_MULTIPLIER:2}
+        circuit-breaker:
+          enabled: ${PALETTE_DOWNSTREAM_SERVICE_CIRCUIT_BREAKER_ENABLED:true}
+          request-volume-threshold: ${PALETTE_DOWNSTREAM_SERVICE_CIRCUIT_BREAKER_REQUEST_VOLUME_THRESHOLD:10}
+          sleep-window: ${PALETTE_DOWNSTREAM_SERVICE_CIRCUIT_BREAKER_SLEEP_WINDOW:5000}
+          error-threshold-percentage: ${PALETTE_DOWNSTREAM_SERVICE_CIRCUIT_BREAKER_ERROR_THRESHOLD_PERCENTAGE:50}
+          timeout:
+            enabled: ${PALETTE_DOWNSTREAM_SERVICE_CIRCUIT_BREAKER_TIMEOUT_ENABLED:true}
+            duration: ${PALETTE_DOWNSTREAM_SERVICE_CIRCUIT_BREAKER_TIMEOUT_DURATION:1000}
+        service-id: ${PALETTE_DOWNSTREAM_SERVICE_ID:palette-service}
+        instance-id: ${PALETTE_DOWNSTREAM_INSTANCE_ID:}
+        load-balancer:
+          enabled: ${PALETTE_DOWNSTREAM_SERVICE_LOAD_BALANCER_ENABLED:true}
+          type: ${PALETTE_DOWNSTREAM_SERVICE_LOAD_BALANCER_TYPE:roundRobin}
+          sticky-session: ${PALETTE_DOWNSTREAM_SERVICE_LOAD_BALANCER_STICKY_SESSION:false}
+          session-timeout: ${PALETTE_DOWNSTREAM_SERVICE_LOAD_BALANCER_SESSION_TIMEOUT:30s}
+          server-list:
+            - ${PALETTE_DOWNSTREAM_SERVICE_SERVER_LIST:localhost:8081}
 
 token:
   refresh-skew-seconds: ${PALETTE_TOKEN_REFRESH_SKEW_SECONDS:30}

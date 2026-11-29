@@ -20,15 +20,25 @@ public record DownstreamProperties(
             URI baseUrl,
             int connectTimeoutMs,
             int readTimeoutMs,
-            boolean allowPrivateAddress
+            boolean allowPrivateAddress,
+            int retryAttempts,
+            long retryBackoffMs,
+            int circuitFailureThreshold,
+            long circuitOpenSeconds
     ) {
+        public DownstreamService(URI baseUrl, int connectTimeoutMs, int readTimeoutMs,
+                                 boolean allowPrivateAddress) {
+            this(baseUrl, connectTimeoutMs, readTimeoutMs, allowPrivateAddress,
+                    2, 100L, 5, 30L);
+        }
+
         public DownstreamService {
-            if (connectTimeoutMs <= 0) {
-                connectTimeoutMs = 3000;
-            }
-            if (readTimeoutMs <= 0) {
-                readTimeoutMs = 5000;
-            }
+            if (connectTimeoutMs <= 0) connectTimeoutMs = 3000;
+            if (readTimeoutMs <= 0) readTimeoutMs = 5000;
+            if (retryAttempts < 0) retryAttempts = 0;
+            if (retryBackoffMs < 0) retryBackoffMs = 0;
+            if (circuitFailureThreshold <= 0) circuitFailureThreshold = 5;
+            if (circuitOpenSeconds <= 0) circuitOpenSeconds = 30;
         }
     }
 }
